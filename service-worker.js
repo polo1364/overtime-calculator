@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salary-neo-brutal-v16';
+const CACHE_NAME = 'salary-neo-brutal-v17';
 const BASE_PATH = self.location.pathname.replace('/service-worker.js', '');
 
 const urlsToCache = [

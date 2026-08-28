@@ -253,6 +253,9 @@ assert(JSON.stringify(currentSensitiveFieldIds) === JSON.stringify(baseline.sens
 for (const name of ['holidays', 'typhoonHolidays', 'makeupWorkdays', 'insuranceTable']) {
   assert(hashBusinessData(html, name) === baseline.businessData[name].sha256, `${name} business data changed`);
 }
+const currentTyphoonHolidays = vm.runInNewContext(`(${extractLiteral(html, 'typhoonHolidays')})`, Object.create(null), { timeout: 100 });
+assert(currentTyphoonHolidays['2026-08-24'] === '豪雨假', '2026-08-24 must be labeled 豪雨假');
+assert(/if \(typhoonHolidays\[key\]\)[\s\S]*?dayType\s*=\s*["']weekend["']/.test(html), 'weather holidays must use the same calculation type as typhoon holidays');
 assert(/window\.UiMotion/.test(motion), 'window.UiMotion API is missing');
 for (const api of ['initialReveal', 'workflowTransition', 'calendarReveal', 'importHighlight', 'resultReveal', 'openRecordPanel', 'closeRecordPanel', 'openModal', 'closeModal']) {
   assert(new RegExp(`${api}\\s*:`).test(motion), `UiMotion.${api} is missing`);
@@ -298,7 +301,7 @@ for (const selector of [
   assert(css.includes(selector), `${selector} component style is missing`);
 }
 assert(/cache\.addAll\(urlsToCache\)/.test(sw), 'service worker must atomically cache required assets');
-assert(/const CACHE_NAME = 'salary-neo-brutal-v16'/.test(sw), 'Neo Brutal cache version is missing');
+assert(/const CACHE_NAME = 'salary-neo-brutal-v17'/.test(sw), 'weather holiday release must invalidate the previous app-shell cache');
 const cachedUrls = extractArray(sw, 'urlsToCache');
 assert(cachedUrls.includes("BASE_PATH+'/uiverse.css'"), 'uiverse.css is missing from the atomically installed offline cache');
 assert(/if\s*\(isStyleOrScript\(event\.request\)\)\s*\{\s*event\.respondWith\(networkFirst\(event\.request\)\);\s*return;\s*\}/.test(sw), 'styles and scripts must use network-first caching');
