@@ -3634,6 +3634,7 @@
       <h1>大瑞科技</h1>
       <p>薪資結算控制台</p>
       <div class="app-version" aria-label="目前版本">SYSTEM V3.8 20260628</div>
+      <button type="button" class="header-help-btn" onclick="openPopup()" aria-haspopup="dialog" aria-controls="popupModal">公告／使用說明</button>
     </div>
   </header>
 
@@ -3789,7 +3790,7 @@
             
             <div class="form-group">
               <label class="form-label" for="baseSalary">本薪（月薪）</label>
-              <input type="number" id="baseSalary" class="form-input" placeholder="請輸入本薪金額" aria-describedby="baseSalaryError" oninput="clearFieldError('baseSalary'); saveSensitiveData('baseSalary', this.value)">
+              <input type="number" inputmode="decimal" id="baseSalary" class="form-input" placeholder="請輸入本薪金額" aria-describedby="baseSalaryError" oninput="clearFieldError('baseSalary'); saveSensitiveData('baseSalary', this.value)">
               <span id="baseSalaryError" class="field-error" role="alert" hidden></span>
             </div>
             
@@ -3797,14 +3798,14 @@
               <div class="form-group">
                 <label class="form-label" for="bonus">全勤獎金</label>
                 <div class="input-group">
-                  <input type="number" id="bonus" class="form-input" value="2000" readonly>
+                  <input type="number" inputmode="decimal" id="bonus" class="form-input" value="2000" readonly>
                   <span class="input-icon">固定金額</span>
                 </div>
               </div>
               <div class="form-group">
                 <label class="form-label" for="meal">伙食費</label>
                 <div class="input-group">
-                  <input type="number" id="meal" class="form-input" value="1800" readonly>
+                  <input type="number" inputmode="decimal" id="meal" class="form-input" value="1800" readonly>
                   <span class="input-icon">固定金額</span>
                 </div>
               </div>
@@ -3812,7 +3813,7 @@
             
             <div class="form-group">
               <label class="form-label" for="extraPay">其他津貼</label>
-              <input type="number" id="extraPay" class="form-input" placeholder="例如：職務加給、交通津貼" oninput="saveSensitiveData('extraPay', this.value)">
+              <input type="number" inputmode="decimal" id="extraPay" class="form-input" placeholder="例如：職務加給、交通津貼" oninput="saveSensitiveData('extraPay', this.value)">
             </div>
           </div>
 
@@ -3826,51 +3827,51 @@
                 <div class="leave-type-item">
                   <label class="leave-type-label" for="leavePersonal">
                     事假
-                    <span class="leave-type-badge full">全薪</span>
+                    <span class="leave-type-badge full">扣全薪</span>
                   </label>
-                  <input type="number" id="leavePersonal" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
+                  <input type="number" inputmode="decimal" id="leavePersonal" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
                 </div>
                 <div class="leave-type-item">
                   <label class="leave-type-label" for="leaveSick">
                     病假
-                    <span class="leave-type-badge half">半薪</span>
+                    <span class="leave-type-badge half">扣半薪</span>
                   </label>
-                  <input type="number" id="leaveSick" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
+                  <input type="number" inputmode="decimal" id="leaveSick" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
                 </div>
                 <div class="leave-type-item">
                   <label class="leave-type-label" for="leaveMarriage">
                     婚假
-                    <span class="leave-type-badge full">全薪</span>
+                    <span class="leave-type-badge paid">不扣薪</span>
                   </label>
-                  <input type="number" id="leaveMarriage" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
+                  <input type="number" inputmode="decimal" id="leaveMarriage" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
                 </div>
                 <div class="leave-type-item">
                   <label class="leave-type-label" for="leaveBereavement">
                     喪假
-                    <span class="leave-type-badge full">全薪</span>
+                    <span class="leave-type-badge paid">不扣薪</span>
                   </label>
-                  <input type="number" id="leaveBereavement" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
+                  <input type="number" inputmode="decimal" id="leaveBereavement" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
                 </div>
                 <div class="leave-type-item">
                   <label class="leave-type-label" for="leaveMaternity">
                     產假
-                    <span class="leave-type-badge full">全薪</span>
+                    <span class="leave-type-badge paid" title="受僱滿 6 個月工資照給；未滿 6 個月依法減半，本試算以照給計">不扣薪</span>
                   </label>
-                  <input type="number" id="leaveMaternity" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
+                  <input type="number" inputmode="decimal" id="leaveMaternity" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
                 </div>
                 <div class="leave-type-item">
                   <label class="leave-type-label" for="leavePaternity">
                     陪產假
-                    <span class="leave-type-badge full">全薪</span>
+                    <span class="leave-type-badge paid">不扣薪</span>
                   </label>
-                  <input type="number" id="leavePaternity" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
+                  <input type="number" inputmode="decimal" id="leavePaternity" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
                 </div>
                 <div class="leave-type-item">
                   <label class="leave-type-label" for="leaveFamilyCare">
                     家庭照顧假
-                    <span class="leave-type-badge full">全薪</span>
+                    <span class="leave-type-badge full">扣全薪</span>
                   </label>
-                  <input type="number" id="leaveFamilyCare" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
+                  <input type="number" inputmode="decimal" id="leaveFamilyCare" class="form-input leave-type-input" placeholder="0" min="0" step="0.5">
                 </div>
               </div>
             </div>
@@ -3878,17 +3879,27 @@
             <div class="grid-2 grid-compact">
               <div class="form-group compact">
                 <label class="form-label" for="pensionRate">勞退自提（%）</label>
-                <input type="number" id="pensionRate" class="form-input" placeholder="0 ~ 6">
+                <input type="number" inputmode="decimal" id="pensionRate" class="form-input" placeholder="0 ~ 6" min="0" max="6" step="0.1" aria-describedby="pensionRateError" oninput="clearFieldError('pensionRate')">
+                <span id="pensionRateError" class="field-error" role="alert" hidden></span>
               </div>
               <div class="form-group compact">
                 <label class="form-label" for="dependents">健保眷屬人數</label>
-                <input type="number" id="dependents" class="form-input" placeholder="0">
+                <input type="number" inputmode="decimal" id="dependents" class="form-input" placeholder="0" min="0" step="1" title="超過 3 口以 3 口計費">
               </div>
             </div>
             
             <div class="form-group">
+              <label class="form-label" for="pensionSalary">勞退月提繳工資（元，選填）</label>
+              <select id="pensionSalary" class="form-input" aria-describedby="pensionHelp pensionSalaryError" onchange="clearFieldError('pensionSalary')">
+                <option value="">依固定月薪估算（未指定級距）</option>
+              </select>
+              <span id="pensionSalaryError" class="field-error" role="alert" hidden></span>
+              <p id="pensionHelp">採 2026 年勞退分級表，整月在職試算。未指定級距時，以本薪＋全勤＋伙食＋其他加給估算；工資浮動者應依近 3 個月平均工資申報，包含屬於工資的加班費。已申報者請選擇當月生效的月提繳工資。</p>
+            </div>
+
+            <div class="form-group">
               <label class="form-label" for="supplementaryPremium">補充保費計算基數</label>
-              <input type="number" id="supplementaryPremium" class="form-input" placeholder="填寫第二頁獎金總額">
+              <input type="number" inputmode="decimal" id="supplementaryPremium" class="form-input" placeholder="填寫第二頁獎金總額">
             </div>
           </div>
         </div>
@@ -3999,6 +4010,7 @@
               <span class="key">勞退自提</span>
               <span class="val text-danger" id="dedPension">0</span>
             </div>
+            <p id="pensionCalculation" aria-live="polite"></p>
             <div class="payslip-row">
               <span class="key">二代健保補充保費</span>
               <span class="val text-danger" id="dedSup">0</span>
@@ -4021,6 +4033,18 @@
     </div>
 
   </main>
+
+  <!-- 手機底部固定操作列：隨時可看本期時數並計算 -->
+  <div class="mobile-action-bar" id="mobileActionBar">
+    <div class="mobile-action-summary" aria-live="polite">
+      <span class="mobile-action-hours">本期加班 <strong id="mobileBarHours">0</strong> h</span>
+      <span class="mobile-action-net" id="mobileBarNet" hidden></span>
+    </div>
+    <button type="button" class="mobile-record-btn" id="mobileRecordBtn" onclick="toggleRecordPanel()" aria-label="開啟加班記錄本" aria-controls="recordPanel" aria-expanded="false">
+      記錄本 <span class="mobile-record-badge" id="mobileRecordBadge">0</span>
+    </button>
+    <button type="button" class="btn btn-primary mobile-action-btn" onclick="calculate(event)">計算薪資</button>
+  </div>
 
   <!-- 浮動按鈕 + 加班記錄本 -->
   <button class="fab" id="fabBtn" onclick="toggleRecordPanel()" aria-label="開啟加班記錄本" aria-controls="recordPanel" aria-expanded="false">
@@ -4070,7 +4094,7 @@
           </div>
           <div class="record-add-field">
             <label for="recordHours">時數</label>
-            <input type="number" id="recordHours" class="record-input record-hours-input" placeholder="0" min="0" step="0.5">
+            <input type="number" inputmode="decimal" id="recordHours" class="record-input record-hours-input" placeholder="0" min="0" step="0.5">
           </div>
           <button class="record-add-btn" onclick="addRecord()" id="recordAddBtn">+ 新增</button>
         </div>
@@ -4366,20 +4390,59 @@
       { salary: 89500, labor: 2238, health: 1389 }
     ];
 
+    // 2026-01-01 生效，勞保局開放資料（62 級，上限 150,000 元）。
+    // https://data.gov.tw/dataset/6274
+    // https://apiservice.mol.gov.tw/OdService/download/A17000000J-020031-8So
+    const pensionSalaryTable2026 = [
+      1500, 3000, 4500, 6000, 7500, 8700, 9900, 11100, 12540, 13500,
+      15840, 16500, 17280, 17880, 19047, 20008, 21009, 22000, 23100, 24000,
+      25250, 26400, 27600, 28590, 29500, 30300, 31800, 33300, 34800, 36300,
+      38200, 40100, 42000, 43900, 45800, 48200, 50600, 53000, 55400, 57800,
+      60800, 63800, 66800, 69800, 72800, 76500, 80200, 83900, 87600, 92100,
+      96600, 101100, 105600, 110100, 115500, 120900, 126300, 131700,
+      137100, 142500, 147900, 150000
+    ];
+
+    function computePensionContribution(monthlyWage, rate, declaredSalary = null) {
+      if (!Number.isFinite(rate) || rate < 0 || rate > 6
+          || Math.abs(rate * 10 - Math.round(rate * 10)) > 1e-9) {
+        throw new RangeError('勞退自提比例須介於 0～6%，最多一位小數');
+      }
+      if (declaredSalary !== null && !pensionSalaryTable2026.includes(declaredSalary)) {
+        throw new RangeError('請填 2026 年勞退分級表的月提繳工資，例如 60,800');
+      }
+      if (declaredSalary === null && (!Number.isFinite(monthlyWage) || monthlyWage <= 0)) {
+        throw new RangeError('估算勞退的月工資須大於 0');
+      }
+      const salary = declaredSalary ?? (pensionSalaryTable2026.find(value => monthlyWage <= value) ?? 150000);
+      // 以整數表示百分率的小數一位，避免浮點誤差影響元以下四捨五入。
+      const amount = Math.round(salary * Math.round(rate * 10) / 1000);
+      return { salary, amount, estimated: declaredSalary === null };
+    }
+
     /* === 敏感資料儲存功能 === */
     const SENSITIVE_STORAGE_KEY = 'sensitiveSalaryData';
     const SENSITIVE_KEYS = ['baseSalary', 'extraPay'];
 
     // 儲存敏感資料
+    function readSensitiveData() {
+      try {
+        const data = JSON.parse(localStorage.getItem(SENSITIVE_STORAGE_KEY) || '{}');
+        return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+      } catch (e) {
+        return {}; // 損壞資料不可阻斷頁面初始化
+      }
+    }
+
     function saveSensitiveData(key, value) {
-      const data = JSON.parse(localStorage.getItem(SENSITIVE_STORAGE_KEY) || '{}');
+      const data = readSensitiveData();
       data[key] = value;
       localStorage.setItem(SENSITIVE_STORAGE_KEY, JSON.stringify(data));
     }
 
     // 讀取敏感資料
     function loadSensitiveData() {
-      const data = JSON.parse(localStorage.getItem(SENSITIVE_STORAGE_KEY) || '{}');
+      const data = readSensitiveData();
       SENSITIVE_KEYS.forEach(key => {
         const input = document.getElementById(key);
         if (input && data[key]) {
@@ -4391,6 +4454,10 @@
     // 頁面載入時讀取敏感資料
     document.addEventListener('DOMContentLoaded', function() {
       loadSensitiveData();
+      const pensionSalarySelect = document.getElementById('pensionSalary');
+      pensionSalaryTable2026.forEach(salary => {
+        pensionSalarySelect.add(new Option(`${salary.toLocaleString('zh-TW')} 元`, String(salary)));
+      });
     });
 
     /* === 加班記錄本功能 === */
@@ -4435,9 +4502,23 @@
       } catch (e) { /* 忽略舊格式或損壞資料 */ }
     }
 
+    // 記錄快取：一次操作會多次讀取，避免每次都 JSON.parse localStorage。
+    let recordsCache = null;
+    window.addEventListener('storage', event => {
+      if (event.key === STORAGE_KEY || event.key === null) recordsCache = null;
+    });
+
     function getRecords() {
-      const data = localStorage.getItem(STORAGE_KEY);
-      return data ? JSON.parse(data) : [];
+      if (recordsCache === null) {
+        try {
+          const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          recordsCache = Array.isArray(data) ? data : [];
+        } catch (e) {
+          recordsCache = []; // 損壞資料視為無記錄，避免整頁初始化失敗
+        }
+      }
+      // 回傳副本，呼叫端就地修改（sort/splice/改欄位）不會污染快取。
+      return recordsCache.map(record => ({ ...record }));
     }
 
     let recordFeedbackTimer = null;
@@ -4577,23 +4658,6 @@
       return { start: period.start, end: period.end, type: 'settlement' };
     }
 
-    function getSuggestedRecordDate(records = getRecords()) {
-      const range = getRecordEntryRange();
-      if (!range || !range.start || !range.end) {
-        return formatDateForInput(new Date());
-      }
-
-      const existingDates = new Set(records.map(record => record.date));
-      let cursor = parseLocalDate(range.start);
-      const end = parseLocalDate(range.end);
-      while (cursor <= end) {
-        const candidate = formatDateForInput(cursor);
-        if (!existingDates.has(candidate)) return candidate;
-        cursor.setDate(cursor.getDate() + 1);
-      }
-
-      return range.end;
-    }
 
     function showRecordFeedback(message, type = 'success') {
       const feedback = document.getElementById('recordFeedback');
@@ -4726,6 +4790,7 @@
 
     function saveRecords(records) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      recordsCache = null;
       updateFabBadge();
       renderRecordList();
       updateDashboardSummary();
@@ -4773,7 +4838,7 @@
       const recordActive = recordPanel?.classList.contains('active') ?? false;
       const hasActiveOverlay = popupActive || recordActive;
 
-      [document.querySelector('.header'), document.querySelector('.main'), document.getElementById('fabBtn')]
+      [document.querySelector('.header'), document.querySelector('.main'), document.getElementById('fabBtn'), document.getElementById('mobileActionBar')]
         .filter(Boolean)
         .forEach((element) => { element.inert = hasActiveOverlay; });
       if (recordPanel) recordPanel.inert = popupActive;
@@ -4788,8 +4853,14 @@
       } else if (recordPanel?.classList.contains('active')) {
         recordPanel.querySelector('.record-panel-close')?.focus();
       } else {
-        document.getElementById('fabBtn')?.focus();
+        getRecordPanelTrigger()?.focus();
       }
+    }
+
+    // 手機版隱藏浮動按鈕，改由底部操作列開啟記錄本；焦點要回到目前看得見的那顆。
+    function getRecordPanelTrigger() {
+      const fab = document.getElementById('fabBtn');
+      return fab && fab.offsetParent !== null ? fab : document.getElementById('mobileRecordBtn');
     }
 
     function toggleRecordPanel() {
@@ -4800,7 +4871,7 @@
         syncOverlayState();
       }
       if (isOpen) panel.setAttribute('aria-hidden', 'false');
-      document.getElementById('fabBtn')?.setAttribute('aria-expanded', String(isOpen));
+      ['fabBtn', 'mobileRecordBtn'].forEach(id => document.getElementById(id)?.setAttribute('aria-expanded', String(isOpen)));
       if (isOpen) {
         recordPanelOpenMotion?.kill();
         recordPanelOpenMotion = window.UiMotion?.openRecordPanel(panel) ?? null;
@@ -4964,7 +5035,7 @@
           <label class="sr-only" for="edit-date-${index}">記錄日期</label>
           <input type="date" id="edit-date-${index}" class="record-item-edit-input" value="${record.date}">
           <label class="sr-only" for="edit-hours-${index}">加班時數</label>
-          <input type="number" id="edit-hours-${index}" class="record-item-edit-input record-edit-hours" value="${record.hours}" min="0" step="0.5">
+          <input type="number" inputmode="decimal" id="edit-hours-${index}" class="record-item-edit-input record-edit-hours" value="${record.hours}" min="0" step="0.5">
           <div class="record-item-edit-actions">
             <button class="record-item-edit-btn record-item-edit-save record-secondary-control" onclick="saveEdit(${index})" aria-label="儲存編輯">✓</button>
             <button class="record-item-edit-btn record-item-edit-cancel record-secondary-control" onclick="cancelEdit(${index})" aria-label="取消編輯">✕</button>
@@ -4995,6 +5066,7 @@
             }
             if (e.key === 'Escape') {
               e.preventDefault();
+              e.stopPropagation(); // 只取消編輯，不連帶關閉記錄面板
               cancelEdit(index);
             }
           });
@@ -5088,6 +5160,8 @@
       const badge = document.getElementById('fabBadge');
       badge.textContent = records.length;
       badge.setAttribute('data-count', records.length);
+      const mobileBadge = document.getElementById('mobileRecordBadge');
+      if (mobileBadge) mobileBadge.textContent = records.length;
     }
 
     function updateCurrentRangeDisplay() {
@@ -5414,6 +5488,8 @@
         document.getElementById('startDate').value = rangeStart;
         document.getElementById('endDate').value = rangeEnd;
         generateCalendar();
+        // 區間無效時月曆不會生成，必須停止，否則會每 100ms 無限重試。
+        if (calendarCard.classList.contains('hidden')) return;
         showRecordFeedback('正在生成月曆並準備帶入記錄...', 'success');
         setTimeout(() => importRecordsToCalendar(), 100);
         return;
@@ -5484,6 +5560,11 @@
         input.addEventListener('keydown', function(e) {
           const key = e.key;
           
+          // 快捷鍵只在剛聚焦（內容全選）時生效，之後可正常輸入 10、0.5、2.5 等數值。
+          const replaceMode = this.dataset.replaceMode === '1';
+          if (key.length === 1 && !replaceMode) return;
+          if (key.length === 1) delete this.dataset.replaceMode;
+
           // 數字快捷鍵：2, 4, 8
           if (key === '2' || key === '4' || key === '8') {
             e.preventDefault();
@@ -5526,6 +5607,7 @@
         
         // 點擊時選中全部文字，方便覆蓋
         input.addEventListener('focus', function() {
+          this.dataset.replaceMode = '1';
           this.select();
         });
       });
@@ -5657,7 +5739,7 @@
             <span class="day-badge">${label}</span>
           </div>
           <label class="sr-only" for="${inputId}">${mm}/${dd} 加班時數</label>
-          <input type="number" id="${inputId}" class="day-input" min="0" step="0.5" placeholder="—" data-daytype="${dayType}" data-warning-id="warning-${key}" onchange="updateTotal()" oninput="updateTotal()">
+          <input type="number" inputmode="decimal" id="${inputId}" class="day-input" min="0" step="0.5" placeholder="—" data-daytype="${dayType}" data-warning-id="warning-${key}" onchange="updateTotal()" oninput="updateTotal()">
           <div id="warning-${key}" class="day-warning" role="alert" hidden><span aria-hidden="true">!</span><span>超過 8 小時，請確認</span></div>
           <div class="quick-btns">
             <button class="quick-btn quick-btn-2" onclick="quickFill('${inputId}', 2)" aria-label="${mm}/${dd} 填入 2 小時">2</button>
@@ -5700,7 +5782,7 @@
       let w2=0, w233=0, w266=0, s2=0, s233=0, s332=0, holiday=0;
 
       inputs.forEach(i => {
-        const v = parseFloat(i.value) || 0;
+        const v = Math.max(0, parseFloat(i.value) || 0);
         const type = i.dataset.daytype;
         if(v === 0) return;
 
@@ -5727,11 +5809,16 @@
 
       const total = w2 + w233 + w266 + s2 + s233 + s332 + holiday;
       document.getElementById("otTotalHours").textContent = total.toFixed(1);
+      document.getElementById("mobileBarHours").textContent = formatRecordHours(total);
       updateCalendarHeatStates();
       updateDashboardSummary();
     }
 
     function parse(id) { return parseFloat(document.getElementById(id).value) || 0; }
+    // 時數、金額與人數不可為負；負值會讓扣款變成加項而高估實領。
+    function parseNonNegative(id) { return Math.max(0, parse(id)); }
+    // 健保眷屬超過 3 口者以 3 口計費。
+    const MAX_BILLED_HEALTH_DEPENDENTS = 3;
     function formatCurrency(num) { return Math.round(num).toLocaleString(); }
 
     function triggerSalaryEffect(netPay) {
@@ -5748,16 +5835,16 @@
       // 1. 基礎參數
       const bonusBase = 2000;
       const meal = 1800;
-      const extra = parse("extraPay");
+      const extra = parseNonNegative("extraPay");
       
       // 計算請假時數
-      const leavePersonal = parse("leavePersonal");
-      const leaveSick = parse("leaveSick");
-      const leaveMarriage = parse("leaveMarriage");
-      const leaveBereavement = parse("leaveBereavement");
-      const leaveMaternity = parse("leaveMaternity");
-      const leavePaternity = parse("leavePaternity");
-      const leaveFamilyCare = parse("leaveFamilyCare");
+      const leavePersonal = parseNonNegative("leavePersonal");
+      const leaveSick = parseNonNegative("leaveSick");
+      const leaveMarriage = parseNonNegative("leaveMarriage");
+      const leaveBereavement = parseNonNegative("leaveBereavement");
+      const leaveMaternity = parseNonNegative("leaveMaternity");
+      const leavePaternity = parseNonNegative("leavePaternity");
+      const leaveFamilyCare = parseNonNegative("leaveFamilyCare");
       
       // 全勤獎金扣除（只有事假才扣，依比例）
       const monthlyWorkHours = 30 * 8;
@@ -5772,27 +5859,55 @@
       const ins = insuranceTable.find(row => totalBase <= row.salary) || insuranceTable[insuranceTable.length - 1];
       const labor = ins.labor;
       const personalHealth = ins.health;
-      const dependents = parse("dependents");
+      const dependents = Math.min(Math.floor(parseNonNegative("dependents")), MAX_BILLED_HEALTH_DEPENDENTS);
       const dependentHealth = personalHealth * dependents;
       
       // 3. 扣項
-      const pension = Math.round(ins.salary * (parse("pensionRate")/100));
+      clearFieldError('pensionRate');
+      clearFieldError('pensionSalary');
+      const pensionRateInput = document.getElementById('pensionRate');
+      if (!pensionRateInput.validity.valid) {
+        setFieldError('pensionRate', '自提比例須介於 0～6%，最多一位小數');
+        document.getElementById('resultArea').classList.add('hidden');
+        pensionRateInput.focus();
+        return;
+      }
+      const pensionSalaryInput = document.getElementById('pensionSalary');
+      const declaredPensionSalary = pensionSalaryInput.value.trim() === '' ? null : Number(pensionSalaryInput.value);
+      if (!pensionSalaryInput.validity.valid
+          || (declaredPensionSalary !== null && !pensionSalaryTable2026.includes(declaredPensionSalary))) {
+        setFieldError('pensionSalary', '請選擇有效的月提繳工資，或選擇依固定月薪估算');
+        document.getElementById('resultArea').classList.add('hidden');
+        pensionSalaryInput.focus();
+        return;
+      }
+      // 已申報級距不因當月請假或加班自動改變；未填時僅以未扣請假的固定月薪估算。
+      let pensionResult;
+      try {
+        pensionResult = computePensionContribution(base + bonusBase + meal + extra, parse('pensionRate'), declaredPensionSalary);
+      } catch (error) {
+        setFieldError('pensionSalary', error.message);
+        document.getElementById('resultArea').classList.add('hidden');
+        pensionSalaryInput.focus();
+        return;
+      }
+      const pension = pensionResult.amount;
       const welfare = Math.round((base + bonus + extra) * 0.005);
-      const supPremium = Math.round(parse("supplementaryPremium") * 0.0211);
+      const supPremium = Math.round(parseNonNegative("supplementaryPremium") * 0.0211);
       
-      // 請假扣款計算：病假半薪，其他全薪
-      const leaveDeduct = (leavePersonal + leaveMarriage + leaveBereavement + 
-                          leaveMaternity + leavePaternity + leaveFamilyCare) * hourly +
+      // 請假扣款：事假、家庭照顧假扣全薪，病假扣半薪；
+      // 婚假、喪假、產假、陪產假依勞基法及勞工請假規則工資照給，不扣薪（時數僅供記錄）。
+      const leaveDeduct = (leavePersonal + leaveFamilyCare) * hourly +
                           leaveSick * hourly * 0.5;
 
       // 4. 加班費
-      const ot1 = parse("ot2h");
-      const ot2 = parse("ot3to4h");
-      const ot3 = parse("ot5to6h");
-      const s1 = parse("sat2h");
-      const s2 = parse("sat3to8h");
-      const s3 = parse("sat9to12h");
-      const h1 = parse("holidayHours");
+      const ot1 = parseNonNegative("ot2h");
+      const ot2 = parseNonNegative("ot3to4h");
+      const ot3 = parseNonNegative("ot5to6h");
+      const s1 = parseNonNegative("sat2h");
+      const s2 = parseNonNegative("sat3to8h");
+      const s3 = parseNonNegative("sat9to12h");
+      const h1 = parseNonNegative("holidayHours");
 
       const payWD = (ot1 * 2 + ot2 * 2.33 + ot3 * 2.66) * hourly;
       const paySat = (s1 * 2 + s2 * 2.33 + s3 * 3.32) * hourly;
@@ -5837,6 +5952,8 @@
       document.getElementById("dedHealthD").textContent = formatCurrency(dependentHealth);
       document.getElementById("dedWelfare").textContent = formatCurrency(welfare);
       document.getElementById("dedPension").textContent = formatCurrency(pension);
+      document.getElementById('pensionCalculation').textContent =
+        `${pensionResult.estimated ? '固定月薪估算，非申報紀錄' : '依選擇的月提繳工資'}：${formatCurrency(pensionResult.salary)} × ${parse('pensionRate')}% ＝ ${formatCurrency(pension)} 元（2026 年表／整月）`;
       document.getElementById("dedSup").textContent = formatCurrency(supPremium);
       document.getElementById("dedLeave").textContent = formatCurrency(leaveDeduct);
       
@@ -5854,6 +5971,9 @@
 
       document.getElementById("finalNetPay").textContent = "NT$ " + formatCurrency(net);
       document.getElementById("summaryNetPay").textContent = "NT$ " + formatCurrency(net);
+      const mobileBarNet = document.getElementById("mobileBarNet");
+      mobileBarNet.textContent = "實領 NT$ " + formatCurrency(net);
+      mobileBarNet.hidden = false;
       document.getElementById("summaryOvertimePay").textContent = formatCurrency(totalAdd);
       document.getElementById("summaryDeductionPay").textContent = formatCurrency(totalDed);
       document.getElementById("summaryResultHours").textContent = `${formatRecordHours(otTotal)}h`;
@@ -5869,6 +5989,7 @@
     /* === 彈窗邏輯 === */
     function closePopup() {
       const modal = document.getElementById("popupModal");
+      try { localStorage.setItem(getPopupSeenKey(), '1'); } catch (e) { /* 無法儲存時下次仍會顯示 */ }
       popupOpenToken += 1;
       popupOpenMotion?.kill();
       popupOpenMotion = null;
@@ -5882,6 +6003,36 @@
       else finishClose();
     }
 
+    function getPopupSeenKey() {
+      return `popupSeen:${popupConfig.range.start}~${popupConfig.range.end}`;
+    }
+
+    function hasSeenPopupForPeriod() {
+      try { return localStorage.getItem(getPopupSeenKey()) === '1'; } catch (e) { return false; }
+    }
+
+    function openPopup() {
+      const popupModal = document.getElementById("popupModal");
+      const token = ++popupOpenToken;
+      popupOpenMotion?.kill();
+      popupModal.classList.add("active");
+      popupModal.setAttribute('aria-hidden', 'false');
+      syncOverlayState();
+      const popupDialog = popupModal.querySelector('.modal');
+      const popupMotion = window.UiMotion?.openModal(popupModal);
+      popupOpenMotion = popupMotion ?? null;
+      const focusPopup = () => {
+        if (token !== popupOpenToken || !popupModal.classList.contains('active')) return;
+        popupOpenMotion = null;
+        popupDialog?.focus();
+      };
+      if (popupMotion && typeof popupMotion.eventCallback === 'function') {
+        popupMotion.eventCallback('onComplete', focusPopup);
+      } else {
+        setTimeout(focusPopup, 0);
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', function() {
       const startDateInput = document.getElementById("startDate");
       const endDateInput = document.getElementById("endDate");
@@ -5893,27 +6044,8 @@
       updateDashboardSummary();
       updateImportRangeDisplay();
       
-      setTimeout(() => {
-        const popupModal = document.getElementById("popupModal");
-        const token = ++popupOpenToken;
-        popupOpenMotion?.kill();
-        popupModal.classList.add("active");
-        popupModal.setAttribute('aria-hidden', 'false');
-        syncOverlayState();
-        const popupDialog = popupModal.querySelector('.modal');
-        const popupMotion = window.UiMotion?.openModal(popupModal);
-        popupOpenMotion = popupMotion ?? null;
-        const focusPopup = () => {
-          if (token !== popupOpenToken || !popupModal.classList.contains('active')) return;
-          popupOpenMotion = null;
-          popupDialog?.focus();
-        };
-        if (popupMotion && typeof popupMotion.eventCallback === 'function') {
-          popupMotion.eventCallback('onComplete', focusPopup);
-        } else {
-          setTimeout(focusPopup, 0);
-        }
-      }, 600);
+      // 同一結算區間只自動顯示一次公告；之後可從頁首「公告／使用說明」再開。
+      if (!hasSeenPopupForPeriod()) setTimeout(openPopup, 600);
       window.UiMotion?.initialReveal();
 
       document.addEventListener('keydown', (event) => {
@@ -5983,12 +6115,20 @@
       });
 
       // 監聽 Service Worker 更新
+      // 首次安裝時 clients.claim() 也會觸發 controllerchange，不應重新整理頁面。
+      const hadServiceWorkerController = Boolean(navigator.serviceWorker.controller);
       let refreshing = false;
+      const reloadForUpdate = () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      };
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
-          refreshing = true;
-          window.location.reload();
-        }
+        if (!hadServiceWorkerController || refreshing) return;
+        const hasUnsavedCalendarInput = Array.from(document.querySelectorAll('#calendar .day-input'))
+          .some(input => input.value !== '');
+        // 月曆時數不會存檔；已有輸入時不強制重新整理，新版於下次開啟時生效。
+        if (!hasUnsavedCalendarInput) reloadForUpdate();
       });
     }
   </script>

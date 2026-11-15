@@ -3,6 +3,14 @@
  * 執行: node verify-payslip.mjs
  */
 
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+// 勞退直接執行網頁的正式函式，避免另抄一份分級表造成漂移。
+const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+const pensionSource = html.slice(html.indexOf('const pensionSalaryTable2026 ='), html.indexOf('/* === 敏感資料儲存功能 === */'));
+const computePensionContribution = vm.runInNewContext(`${pensionSource}\ncomputePensionContribution;`);
+
 const insuranceTable = [
   { salary: 28590, labor: 715, health: 444 }, { salary: 28800, labor: 720, health: 447 },
   { salary: 30300, labor: 758, health: 470 }, { salary: 31800, labor: 795, health: 493 },
@@ -47,11 +55,11 @@ function compute(opts) {
   const personalHealth = ins.health;
   const dependents = opts.dependents || 0;
   const dependentHealth = personalHealth * dependents;
-  const pension = Math.round(ins.salary * ((opts.pensionRate || 0) / 100));
+  const pension = computePensionContribution(base + bonusBase + meal + extra, opts.pensionRate || 0, opts.pensionSalary ?? null).amount;
   const welfare = Math.round((base + bonus + extra) * 0.005);
   const supPremium = Math.round((opts.supplementaryPremium || 0) * 0.0211);
-  const leaveDeduct = (leavePersonal + leaveMarriage + leaveBereavement +
-    leaveMaternity + leavePaternity + leaveFamilyCare) * hourly +
+  // 婚假、喪假、產假、陪產假工資照給，不扣薪（與 index.html 一致）。
+  const leaveDeduct = (leavePersonal + leaveFamilyCare) * hourly +
     leaveSick * hourly * 0.5;
   const ot1 = opts.ot2h || 0;
   const ot2 = opts.ot3to4h || 0;

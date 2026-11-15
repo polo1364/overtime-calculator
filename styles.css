@@ -458,3 +458,82 @@ button { cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* === 操作優化：頁首說明按鈕、手機版精簡月曆與請假欄 === */
+.header-help-btn {
+  margin-top: .5rem;
+  min-height: 44px;
+  padding: .4rem .9rem;
+  border: var(--brutal-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: 900 .875rem var(--font-ui);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+.header-help-btn:hover { background: var(--yellow); }
+.header-help-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 768px) {
+  /* 每天一列：日期｜時數｜2 4 8 ✕，月曆高度約為原本三分之一 */
+  .calendar tr { margin-bottom: .75rem; }
+  .calendar td {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(3.25rem, 1fr) auto;
+    grid-template-areas: "head input btns" "warn warn warn";
+    align-items: center;
+    column-gap: .5rem;
+    min-height: 0;
+    margin: .4rem 0;
+    padding: .45rem .5rem;
+  }
+  .calendar td .day-header { grid-area: head; flex-direction: column; align-items: flex-start; gap: .1rem; min-width: 0; }
+  .calendar td .day-badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .calendar td .day-input { grid-area: input; margin: 0; min-width: 0; box-shadow: 3px 3px 0 var(--blue); }
+  .calendar td .quick-btns { grid-area: btns; grid-template-columns: repeat(4, 40px); gap: 4px; }
+  .calendar td .quick-btn { min-width: 40px; width: 40px; padding: 0; box-shadow: 2px 2px 0 var(--ink); }
+  .calendar td .day-warning { grid-area: warn; margin-top: .35rem; }
+}
+
+@media (max-width: 480px) {
+  /* 請假欄位與摘要卡改兩欄，減少捲動 */
+  .leave-types-grid, .dashboard-summary { grid-template-columns: 1fr 1fr; }
+  .leave-type-item { padding: .5rem; }
+  .leave-type-label { flex-wrap: wrap; gap: .25rem; font-size: .875rem; }
+}
+@media (max-width: 340px) {
+  .calendar td { grid-template-columns: 1fr auto; grid-template-areas: "head head" "input btns" "warn warn"; row-gap: .35rem; }
+  .calendar td .day-header { flex-direction: row; justify-content: space-between; }
+}
+
+/* 手機底部固定操作列（桌面隱藏） */
+.mobile-action-bar { display: none; }
+@media (max-width: 768px) {
+  .mobile-action-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom));
+    border-top: 4px solid var(--ink); background: var(--paper-raised, #fff8e6); color: var(--ink);
+  }
+  .mobile-action-summary { display: flex; flex-direction: column; min-width: 0; font: 700 .85rem var(--font-ui); line-height: 1.3; }
+  .mobile-action-hours strong { font: 900 1.05rem var(--font-number); }
+  .mobile-action-net { font: 900 1rem var(--font-number); white-space: nowrap; }
+  .mobile-action-net[hidden] { display: none; }
+  .mobile-action-bar .mobile-action-btn { width: auto; flex: 0 0 auto; margin: 0; padding: .55rem 1.1rem; box-shadow: 4px 4px 0 var(--blue); }
+  .mobile-record-btn {
+    flex: 0 0 auto; min-height: 44px; padding: .4rem .7rem; margin-left: auto;
+    border: var(--brutal-border); border-radius: 4px; background: var(--yellow); color: var(--ink);
+    font: 900 .875rem var(--font-ui); box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+  }
+  .mobile-record-badge { display: inline-block; min-width: 1.4em; padding: 0 .3em; border-radius: 99px; background: var(--green); font: 700 .75rem var(--font-number); text-align: center; }
+  /* 底部列留位；記錄本改由底部列開啟，隱藏浮動按鈕以免遮住月曆按鈕 */
+  body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .fab { display: none; }
+}
+@media (max-width: 360px) {
+  .mobile-action-bar { gap: .5rem; padding-inline: .75rem; }
+  .mobile-action-net { white-space: normal; overflow-wrap: anywhere; }
+  .mobile-record-btn { padding: .4rem .5rem; }
+  .mobile-action-bar .mobile-action-btn { padding: .55rem .75rem; }
+}
