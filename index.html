@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="專業的薪資計算與管理系統，支援加班費計算、請假管理等功能">
-  <meta name="app-version" content="v3.10">
+  <meta name="app-version" content="v3.11">
   <meta name="app-version-major" content="3">
   <meta name="app-version-minor" content="9">
   <meta name="app-version-date" content="20261213">
@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="薪資管理">
   
-  <!-- App Version: v3.10 20261213 -->
-  <title>大瑞科技 | 薪資管理系統 v3.10</title>
+  <!-- App Version: v3.11 20261213 -->
+  <title>大瑞科技 | 薪資管理系統 v3.11</title>
   
   <!-- PWA Manifest (透過 JS 動態載入，避免 file:// 協議錯誤) -->
   <script>
@@ -53,7 +53,7 @@
       <div class="header-badge">大瑞薪資核心上線中</div>
       <h1>大瑞科技</h1>
       <p>薪資結算控制台</p>
-      <div class="app-version" aria-label="目前版本">SYSTEM V3.10 20261213</div>
+      <div class="app-version" aria-label="目前版本">SYSTEM V3.11 20261213</div>
       <div class="header-actions">
         <button type="button" class="header-help-btn" onclick="openPopup()" aria-haspopup="dialog" aria-controls="popupModal">公告／使用說明</button>
         <button type="button" class="header-help-btn" id="themeToggleBtn" onclick="cycleTheme()">外觀：淺色</button>
@@ -328,7 +328,7 @@
               <span id="pensionSalaryError" class="field-error" role="alert" hidden></span>
               <details class="field-help">
                 <summary>勞退級距怎麼選？</summary>
-                <p id="pensionHelp">採 2026 年勞退分級表，整月在職試算。未指定級距時，以本薪＋全勤＋伙食＋其他加給估算；工資浮動者應依近 3 個月平均工資申報，包含屬於工資的加班費。已申報者請選擇當月生效的月提繳工資。</p>
+                <p id="pensionHelp">採勞保局勞退月提繳分級表（依結算區間結束日選用 2026 或 2027 年版），整月在職試算。未指定級距時，以本薪＋全勤＋伙食＋其他加給估算；工資浮動者應依近 3 個月平均工資申報，包含屬於工資的加班費。已申報者請選擇當月生效的月提繳工資。</p>
               </details>
             </div>
 
@@ -934,18 +934,26 @@
       137100, 142500, 147900, 150000
     ];
 
-    function computePensionContribution(monthlyWage, rate, declaredSalary = null) {
+    // 2027-01-01 生效：配合基本工資 30,900 元，第 26 級由 30,300 元改為 30,900 元，其餘不變。
+    const pensionSalaryTable2027 = pensionSalaryTable2026.map(value => (value === 30300 ? 30900 : value));
+
+    // 結算區間結束日在 2027 年（含）之後用 2027 年表，否則用 2026 年表。
+    function getPensionSalaryTable(periodEnd) {
+      return typeof periodEnd === 'string' && periodEnd >= '2027-01-01' ? pensionSalaryTable2027 : pensionSalaryTable2026;
+    }
+
+    function computePensionContribution(monthlyWage, rate, declaredSalary = null, table = pensionSalaryTable2026) {
       if (!Number.isFinite(rate) || rate < 0 || rate > 6
           || Math.abs(rate * 10 - Math.round(rate * 10)) > 1e-9) {
         throw new RangeError('勞退自提比例須介於 0～6%，最多一位小數');
       }
-      if (declaredSalary !== null && !pensionSalaryTable2026.includes(declaredSalary)) {
-        throw new RangeError('請填 2026 年勞退分級表的月提繳工資，例如 60,800');
+      if (declaredSalary !== null && !table.includes(declaredSalary)) {
+        throw new RangeError('請填勞退分級表上的月提繳工資，例如 60,800');
       }
       if (declaredSalary === null && (!Number.isFinite(monthlyWage) || monthlyWage <= 0)) {
         throw new RangeError('估算勞退的月工資須大於 0');
       }
-      const salary = declaredSalary ?? (pensionSalaryTable2026.find(value => monthlyWage <= value) ?? 150000);
+      const salary = declaredSalary ?? (table.find(value => monthlyWage <= value) ?? 150000);
       // 以整數表示百分率的小數一位，避免浮點誤差影響元以下四捨五入。
       const amount = Math.round(salary * Math.round(rate * 10) / 1000);
       return { salary, amount, estimated: declaredSalary === null };
@@ -984,14 +992,35 @@
       });
     }
 
+    // 月提繳工資下拉選單跟著結算區間的年度換表。2026 的 30,300 與 2027 的 30,900 是同一級，換年度時自動對應。
+    function refreshPensionSalaryOptions(force = false) {
+      const select = document.getElementById('pensionSalary');
+      if (!select) return;
+      const table = getPensionSalaryTable(getMainDateRange().end);
+      const year = table === pensionSalaryTable2027 ? '2027' : '2026';
+      if (!force && select.dataset.tableYear === year) return;
+      select.dataset.tableYear = year;
+      const wanted = Number(select.dataset.wanted || select.value || 0);
+      while (select.options.length > 1) select.remove(1);
+      table.forEach(salary => {
+        select.add(new Option(`${salary.toLocaleString('zh-TW')} 元`, String(salary)));
+      });
+      const twin = wanted === 30300 ? 30900 : (wanted === 30900 ? 30300 : wanted);
+      const match = table.includes(wanted) ? wanted : (table.includes(twin) ? twin : null);
+      select.value = match === null ? '' : String(match);
+    }
+
     // 頁面載入時讀取敏感資料
     document.addEventListener('DOMContentLoaded', function() {
       const pensionSalarySelect = document.getElementById('pensionSalary');
-      pensionSalaryTable2026.forEach(salary => {
-        pensionSalarySelect.add(new Option(`${salary.toLocaleString('zh-TW')} 元`, String(salary)));
+      // 已記住的月提繳工資先記在 wanted，選項建好（或之後換年度）時再選回去。
+      pensionSalarySelect.dataset.wanted = String(readSensitiveData().pensionSalary || '');
+      pensionSalarySelect.addEventListener('change', () => {
+        pensionSalarySelect.dataset.wanted = pensionSalarySelect.value;
       });
-      // 先建好下拉選項再還原，否則已記住的月提繳工資選不回去。
+      refreshPensionSalaryOptions();
       loadSensitiveData();
+      refreshPensionSalaryOptions(true);
       ['pensionRate', 'dependents', 'pensionSalary'].forEach(key => {
         const field = document.getElementById(key);
         const remember = () => saveSensitiveData(key, field.value);
@@ -2325,6 +2354,7 @@
       const range = validateSettlementDateRange();
       if (!range) return;
       const { start, end } = range;
+      refreshPensionSalaryOptions();
       const tbody = document.querySelector("#calendar tbody");
       tbody.innerHTML = "";
 
@@ -2522,10 +2552,12 @@
         pensionRateInput.focus();
         return;
       }
+      refreshPensionSalaryOptions();
+      const pensionTable = getPensionSalaryTable(getMainDateRange().end);
       const pensionSalaryInput = document.getElementById('pensionSalary');
       const declaredPensionSalary = pensionSalaryInput.value.trim() === '' ? null : Number(pensionSalaryInput.value);
       if (!pensionSalaryInput.validity.valid
-          || (declaredPensionSalary !== null && !pensionSalaryTable2026.includes(declaredPensionSalary))) {
+          || (declaredPensionSalary !== null && !pensionTable.includes(declaredPensionSalary))) {
         setFieldError('pensionSalary', '請選擇有效的月提繳工資，或選擇依固定月薪估算');
         document.getElementById('resultArea').classList.add('hidden');
         pensionSalaryInput.focus();
@@ -2534,7 +2566,7 @@
       // 已申報級距不因當月請假或加班自動改變；未填時僅以未扣請假的固定月薪估算。
       let pensionResult;
       try {
-        pensionResult = computePensionContribution(base + bonusBase + meal + extra, parse('pensionRate'), declaredPensionSalary);
+        pensionResult = computePensionContribution(base + bonusBase + meal + extra, parse('pensionRate'), declaredPensionSalary, pensionTable);
       } catch (error) {
         setFieldError('pensionSalary', error.message);
         document.getElementById('resultArea').classList.add('hidden');
@@ -2603,7 +2635,7 @@
       document.getElementById("dedWelfare").textContent = formatCurrency(welfare);
       document.getElementById("dedPension").textContent = formatCurrency(pension);
       document.getElementById('pensionCalculation').textContent =
-        `${pensionResult.estimated ? '固定月薪估算，非申報紀錄' : '依選擇的月提繳工資'}：${formatCurrency(pensionResult.salary)} × ${parse('pensionRate')}% ＝ ${formatCurrency(pension)} 元（2026 年表／整月）`;
+        `${pensionResult.estimated ? '固定月薪估算，非申報紀錄' : '依選擇的月提繳工資'}：${formatCurrency(pensionResult.salary)} × ${parse('pensionRate')}% ＝ ${formatCurrency(pension)} 元（${pensionTable === pensionSalaryTable2027 ? '2027' : '2026'} 年表／整月）`;
       document.getElementById("dedSup").textContent = formatCurrency(supPremium);
       document.getElementById("dedLeave").textContent = formatCurrency(leaveDeduct);
       

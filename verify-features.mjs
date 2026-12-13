@@ -35,7 +35,8 @@ const sandbox = vm.runInNewContext(`
   ${extractFunction('isRealIsoDate')}
   ${extractFunction('isValidHours')}
   ${extractFunction('isValidHistoryEntry')}
-  ({ insuranceTable, insuranceTable2027, getInsuranceRow, shiftIsoMonth, isRealIsoDate, isValidHours, isValidHistoryEntry });
+  ${html.slice(html.indexOf('const pensionSalaryTable2026 ='), html.indexOf('/* === 敏感資料儲存功能 === */')).split('// 月提繳工資下拉選單')[0]}
+  ({ pensionSalaryTable2026, pensionSalaryTable2027, getPensionSalaryTable, computePensionContribution, insuranceTable, insuranceTable2027, getInsuranceRow, shiftIsoMonth, isRealIsoDate, isValidHours, isValidHistoryEntry });
 `);
 const { insuranceTable, insuranceTable2027, getInsuranceRow, shiftIsoMonth, isRealIsoDate, isValidHours, isValidHistoryEntry } = sandbox;
 
@@ -73,6 +74,24 @@ assert.equal(getInsuranceRow(60000, '2026-05-20').health, 943);
 assert.equal(getInsuranceRow(999999, '2026-05-20').salary, 150000, '超過表尾用最後一級');
 assert.equal(getInsuranceRow(43468, '').labor, 1098, '沒有日期時用 2026 年表');
 assert.equal(getInsuranceRow(43468, undefined).labor, 1098);
+
+// --- 勞退分級表：2027 年只把第 26 級 30,300 改為 30,900 ---
+const { pensionSalaryTable2026, pensionSalaryTable2027, getPensionSalaryTable, computePensionContribution } = sandbox;
+assert.equal(pensionSalaryTable2027.length, 62);
+assert.equal(pensionSalaryTable2027[25], 30900);
+assert.equal(pensionSalaryTable2026[25], 30300);
+assert.deepEqual(Array.from(pensionSalaryTable2027).filter((value, i) => value !== pensionSalaryTable2026[i]), [30900]);
+assert.equal(getPensionSalaryTable('2026-12-20'), pensionSalaryTable2026);
+assert.equal(getPensionSalaryTable('2027-01-20'), pensionSalaryTable2027);
+assert.equal(getPensionSalaryTable(''), pensionSalaryTable2026);
+const t27 = getPensionSalaryTable('2027-01-20');
+assert.equal(computePensionContribution(30500, 6, null, t27).salary, 30900, '2027：29,501～30,900 落在 30,900 級');
+assert.equal(computePensionContribution(30500, 6).salary, 31800, '2026：30,301 以上落在 31,800 級');
+assert.equal(computePensionContribution(30901, 6, null, t27).salary, 31800);
+assert.equal(computePensionContribution(1, 6, 30900, t27).amount, 1854);
+assert.throws(() => computePensionContribution(1, 6, 30300, t27), /月提繳工資/, '2027 年沒有 30,300 級');
+assert.throws(() => computePensionContribution(1, 6, 30900), /月提繳工資/, '2026 年沒有 30,900 級');
+assert.equal(computePensionContribution(43468, 6, null, t27).amount, 2634, '其餘級距不變');
 
 // --- 上一期／下一期 ---
 assert.equal(shiftIsoMonth('2026-10-21', 1), '2026-11-21');

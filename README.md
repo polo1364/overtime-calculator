@@ -87,9 +87,9 @@ node verify-features.mjs
 | 國定假日、補班日 | `holidays`、`makeupWorkdays` | 行政院人事行政總處辦公日曆表 |
 | 颱風、豪雨停班日 | `typhoonHolidays` | 各縣市政府公告 |
 | 勞保、健保級距與自付額 | `insuranceTable`（2026）、`insuranceTable2027` | 勞保局、健保署 |
-| 勞退月提繳分級表 | `pensionSalaryTable2026` | 勞保局 |
+| 勞退月提繳分級表 | `pensionSalaryTable2026`、`pensionSalaryTable2027` | 勞保局 |
 
-目前假日資料涵蓋 2025～2027 年。保險級距依結算區間的結束日選用年度（2027 年 1 月 1 日起用 2027 年表）；2027 年健保分級表在寫入當時尚未公告，是以現行費率 5.17% 估算，公告後需核對。勞退分級表目前只有 2026 年版，2027 年版把 30,300 元級改為 30,900 元，尚未更新。修改假日、停班日或保險級距後，`verify-ui-contract.mjs` 會因為資料雜湊不同而失敗，需要一併更新 `fixtures/ui-contract-baseline.json` 的基準值。勞退分級表則由 `verify-pension.mjs` 對照 `fixtures/pension-2026-official.json` 檢查。
+目前假日資料涵蓋 2025～2027 年。保險級距依結算區間的結束日選用年度（2027 年 1 月 1 日起用 2027 年表）；2027 年健保分級表在寫入當時尚未公告，是以現行費率 5.17% 估算，公告後需核對。勞退分級表同樣依結束日選用年度；2027 年版只把 30,300 元級改為 30,900 元。修改假日、停班日或保險級距後，`verify-ui-contract.mjs` 會因為資料雜湊不同而失敗，需要一併更新 `fixtures/ui-contract-baseline.json` 的基準值。勞退分級表則由 `verify-pension.mjs` 對照 `fixtures/pension-2026-official.json` 檢查。
 
 ## 部署
 
