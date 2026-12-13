@@ -38,8 +38,6 @@ overtime-calculator/
 └── README.md
 ```
 
-`popup.json` 是早期版本留下的設定檔，目前的網頁不會讀取。
-
 ## 本機開發
 
 Service Worker 與 PWA 需要透過 HTTP 開啟，直接點兩下 `index.html` 無法測試離線功能。
