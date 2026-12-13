@@ -1,118 +1,95 @@
 # 大瑞科技薪資管理系統
 
-專業的薪資計算與管理系統，支援加班費計算、請假管理等功能。
+薪資與加班費試算工具，純前端網頁，可安裝成手機 App（PWA）並離線使用。
 
 ## 功能特色
 
-- 📅 **自動日期區間判別** - 每月7號自動判別薪資結算區間
-- ⏰ **加班時數登記** - 支援平日、週末、節日不同費率計算
-- 💰 **完整薪資計算** - 包含本薪、獎金、加班費、誤餐費等
-- 🏥 **請假管理** - 支援多種請假類型（事假、病假、婚假、喪假、產假、陪產假、家庭照顧假）
-- 📊 **詳細明細** - 完整的應發/應扣項目明細
-- 📱 **PWA 支援** - 可安裝為應用程式，支援離線使用
-- 🎨 **專業介面** - 現代化、專業的企業級介面設計
+- 📅 **自動結算區間** - 每月 7 日（遇週末提前到週五）起，自動帶出剛結束的那一期（21 日～次月 20 日）
+- ⏰ **加班時數月曆** - 自動判斷平日、週末、國定假日與颱風假的費率；時數會自動儲存
+- 📒 **加班記錄本** - 平時隨手記錄，結算時一鍵帶入月曆
+- 💰 **完整薪資試算** - 本薪、全勤、伙食、加班費、誤餐費、加班時數獎金
+- 🏥 **請假與扣款** - 事假、家庭照顧假扣全薪，病假扣半薪；婚假、喪假、產假、陪產假不扣薪
+- 🛡️ **保險與勞退** - 勞保、健保（眷屬最多計 3 口）、勞退自提（2026 年分級表）、補充保費
+- 📊 **各期實領比較** - 自動記下每期試算結果，並顯示與上期的差額
+- 🖼️ **輸出** - 薪資單可存成圖片，或列印／存成 PDF
+- 💾 **備份與還原** - 加班記錄、月曆時數與歷史可匯出成檔案，換手機時還原
+- 🌗 **外觀** - 淺色、深色、跟隨系統
+- 📱 **PWA** - 可安裝、可離線使用
 
-## 部署到 GitHub Pages
-
-### 需要上傳的文件
-
-以下文件需要上傳到 GitHub：
-
-#### 核心文件（必須）
-- ✅ `index.html` - 主應用程式文件
-- ✅ `manifest.json` - PWA 配置文件
-- ✅ `service-worker.js` - Service Worker 文件
-- ✅ `icon-192.png` - PWA 圖標 (192x192)
-- ✅ `icon-512.png` - PWA 圖標 (512x512)
-
-#### 配置文件（建議）
-- ✅ `README.md` - 專案說明文件
-- ✅ `.gitignore` - Git 忽略文件配置
-
-#### 可選文件
-- `popup.json` - 彈窗配置（如果使用）
-- `PWA_SETUP.md` - PWA 設置說明
-- `generate-icons.html` - 圖標生成工具
-
-### 部署步驟
-
-1. **初始化 Git 倉庫**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   ```
-
-2. **連接到 GitHub**
-   ```bash
-   git remote add origin https://github.com/你的用戶名/你的倉庫名.git
-   git branch -M main
-   git push -u origin main
-   ```
-
-3. **啟用 GitHub Pages**
-   - 進入 GitHub 倉庫設定
-   - 找到 "Pages" 選項
-   - Source 選擇 "Deploy from a branch"
-   - Branch 選擇 "main" 或 "master"
-   - Folder 選擇 "/ (root)"
-   - 點擊 Save
-
-4. **訪問您的網站**
-   - 網址格式：`https://你的用戶名.github.io/你的倉庫名/`
-   - 例如：`https://username.github.io/overtime-calculator/`
-
-### 注意事項
-
-⚠️ **重要提醒**
-
-1. **Service Worker 路徑**
-   - 如果您的倉庫名稱不是根目錄（例如：`username.github.io`），需要修改 `service-worker.js` 中的路徑
-   - 在 `index.html` 中，Service Worker 註冊路徑也需要相應調整
-
-2. **HTTPS 要求**
-   - PWA 功能需要 HTTPS（GitHub Pages 自動提供）
-   - 本地測試可以使用 `localhost`
-
-3. **圖標文件**
-   - 確保 `icon-192.png` 和 `icon-512.png` 存在
-   - 如果沒有，可以使用 `generate-icons.html` 生成
-
-### 文件結構
+## 檔案結構
 
 ```
 overtime-calculator/
-├── index.html              # 主應用程式
-├── manifest.json           # PWA 配置
-├── service-worker.js       # Service Worker
-├── icon-192.png           # 圖標 192x192
-├── icon-512.png           # 圖標 512x512
-├── README.md              # 說明文件
-├── .gitignore             # Git 忽略配置
-├── PWA_SETUP.md           # PWA 設置說明
-└── generate-icons.html    # 圖標生成工具
+├── index.html                 # 主頁面與所有計算邏輯
+├── styles.css                 # 主要樣式（含手機版與深色模式）
+├── uiverse.css                # 按鈕與輸入框等元件樣式
+├── motion.js                  # 動畫
+├── vendor/gsap.min.js         # 動畫函式庫（本機檔，不走 CDN）
+├── assets/icons.svg           # App 圖示（網站圖示與 PWA 圖示共用）
+├── manifest.json              # PWA 設定
+├── service-worker.js          # 離線快取
+├── fixtures/                  # 測試用資料（勞退分級表、介面基準）
+├── verify-payslip.mjs         # 測試：薪資計算
+├── verify-pension.mjs         # 測試：勞退分級
+├── verify-ui-contract.mjs     # 測試：介面與資料約定
+├── verify-pension-browser.cjs # 測試：瀏覽器流程（需另裝 Playwright）
+├── MANUAL-REGRESSION.md       # 手動回歸測試紀錄
+├── DEPLOY.md                  # 部署說明
+└── README.md
 ```
 
-## 本地開發
+`popup.json` 是早期版本留下的設定檔，目前的網頁不會讀取。
 
-### 運行本地服務器
+## 本機開發
+
+Service Worker 與 PWA 需要透過 HTTP 開啟，直接點兩下 `index.html` 無法測試離線功能。
 
 ```bash
-# 使用 Python
 python -m http.server 8000
-
-# 或使用 Node.js http-server
-npx http-server -p 8000
 ```
 
-然後訪問 `http://localhost:8000`
+然後開啟 `http://localhost:8000`。
 
-## 技術說明
+## 測試
 
-- **純前端** - 無需後端服務器
-- **PWA** - 支援離線使用和安裝
-- **LocalStorage** - 數據本地存儲
-- **響應式設計** - 支援各種設備尺寸
+需要 Node.js，不必安裝任何套件：
+
+```bash
+node verify-payslip.mjs
+```
+
+```bash
+node verify-pension.mjs
+```
+
+```bash
+node verify-ui-contract.mjs
+```
+
+`verify-pension-browser.cjs` 會開啟真的瀏覽器跑流程，需要先自行安裝 Playwright。
+
+## 資料儲存與隱私
+
+- 所有資料只存在使用者自己瀏覽器的 LocalStorage，不會上傳到任何伺服器。
+- 清除瀏覽資料或換裝置時資料會消失，請先在記錄本用「匯出備份檔」備份。
+- 備份檔不包含本薪設定。
+
+## 每年要更新的資料
+
+以下資料寫在 `index.html`，每年需要依官方公告更新：
+
+| 資料 | 位置 | 來源 |
+|---|---|---|
+| 國定假日、補班日 | `holidays`、`makeupWorkdays` | 行政院人事行政總處辦公日曆表 |
+| 颱風、豪雨停班日 | `typhoonHolidays` | 各縣市政府公告 |
+| 勞保、健保級距 | `insuranceTable` | 勞保局、健保署 |
+| 勞退月提繳分級表 | `pensionSalaryTable2026` | 勞保局 |
+
+目前假日資料涵蓋 2025～2027 年。修改假日、停班日或保險級距後，`verify-ui-contract.mjs` 會因為資料雜湊不同而失敗，需要一併更新 `fixtures/ui-contract-baseline.json` 的基準值。勞退分級表則由 `verify-pension.mjs` 對照 `fixtures/pension-2026-official.json` 檢查。
+
+## 部署
+
+部署到 GitHub Pages 的步驟見 [DEPLOY.md](DEPLOY.md)。
 
 ## 授權
 

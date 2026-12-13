@@ -3070,7 +3070,7 @@
         if (!hadServiceWorkerController || refreshing) return;
         const hasUnsavedCalendarInput = Array.from(document.querySelectorAll('#calendar .day-input'))
           .some(input => input.value !== '');
-        // 月曆時數不會存檔；已有輸入時不強制重新整理，新版於下次開啟時生效。
+        // 月曆時數會自動存檔，但請假等其他欄位不會；填寫中不強制重新整理，新版於下次開啟時生效。
         if (!hasUnsavedCalendarInput) reloadForUpdate();
       });
     }
