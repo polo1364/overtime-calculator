@@ -4,7 +4,7 @@
 
 ## 功能特色
 
-- 📅 **自動結算區間** - 每月 7 日（遇週末提前到週五）起，自動帶出剛結束的那一期（21 日～次月 20 日）
+- 📅 **自動結算區間** - 每月 7 日（遇週末提前到週五）起，自動帶出剛結束的那一期（21 日～次月 20 日）；可用「上一期／下一期」切換
 - ⏰ **加班時數月曆** - 自動判斷平日、週末、國定假日與颱風假的費率；時數會自動儲存
 - 📒 **加班記錄本** - 平時隨手記錄，結算時一鍵帶入月曆
 - 💰 **完整薪資試算** - 本薪、全勤、伙食、加班費、誤餐費、加班時數獎金
@@ -32,6 +32,7 @@ overtime-calculator/
 ├── verify-payslip.mjs         # 測試：薪資計算
 ├── verify-pension.mjs         # 測試：勞退分級
 ├── verify-ui-contract.mjs     # 測試：介面與資料約定
+├── verify-features.mjs        # 測試：保險級距、區間切換、備份資料驗證
 ├── verify-pension-browser.cjs # 測試：瀏覽器流程（需另裝 Playwright）
 ├── MANUAL-REGRESSION.md       # 手動回歸測試紀錄
 ├── DEPLOY.md                  # 部署說明
@@ -64,13 +65,18 @@ node verify-pension.mjs
 node verify-ui-contract.mjs
 ```
 
+```bash
+node verify-features.mjs
+```
+
 `verify-pension-browser.cjs` 會開啟真的瀏覽器跑流程，需要先自行安裝 Playwright。
 
 ## 資料儲存與隱私
 
 - 所有資料只存在使用者自己瀏覽器的 LocalStorage，不會上傳到任何伺服器。
 - 清除瀏覽資料或換裝置時資料會消失，請先在記錄本用「匯出備份檔」備份。
-- 備份檔不包含本薪設定。
+- 本薪、其他津貼、勞退自提比例、月提繳工資、健保眷屬人數會記在這台裝置上，下次開啟自動帶入。
+- 備份檔不包含上述薪資設定。
 
 ## 每年要更新的資料
 
@@ -80,10 +86,10 @@ node verify-ui-contract.mjs
 |---|---|---|
 | 國定假日、補班日 | `holidays`、`makeupWorkdays` | 行政院人事行政總處辦公日曆表 |
 | 颱風、豪雨停班日 | `typhoonHolidays` | 各縣市政府公告 |
-| 勞保、健保級距 | `insuranceTable` | 勞保局、健保署 |
+| 勞保、健保級距與自付額 | `insuranceTable`（2026）、`insuranceTable2027` | 勞保局、健保署 |
 | 勞退月提繳分級表 | `pensionSalaryTable2026` | 勞保局 |
 
-目前假日資料涵蓋 2025～2027 年。修改假日、停班日或保險級距後，`verify-ui-contract.mjs` 會因為資料雜湊不同而失敗，需要一併更新 `fixtures/ui-contract-baseline.json` 的基準值。勞退分級表則由 `verify-pension.mjs` 對照 `fixtures/pension-2026-official.json` 檢查。
+目前假日資料涵蓋 2025～2027 年。保險級距依結算區間的結束日選用年度（2027 年 1 月 1 日起用 2027 年表）；2027 年健保分級表在寫入當時尚未公告，是以現行費率 5.17% 估算，公告後需核對。勞退分級表目前只有 2026 年版，2027 年版把 30,300 元級改為 30,900 元，尚未更新。修改假日、停班日或保險級距後，`verify-ui-contract.mjs` 會因為資料雜湊不同而失敗，需要一併更新 `fixtures/ui-contract-baseline.json` 的基準值。勞退分級表則由 `verify-pension.mjs` 對照 `fixtures/pension-2026-official.json` 檢查。
 
 ## 部署
 

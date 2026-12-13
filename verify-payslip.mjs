@@ -11,26 +11,11 @@ const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const pensionSource = html.slice(html.indexOf('const pensionSalaryTable2026 ='), html.indexOf('/* === 敏感資料儲存功能 === */'));
 const computePensionContribution = vm.runInNewContext(`${pensionSource}\ncomputePensionContribution;`);
 
-const insuranceTable = [
-  { salary: 28590, labor: 715, health: 444 }, { salary: 28800, labor: 720, health: 447 },
-  { salary: 30300, labor: 758, health: 470 }, { salary: 31800, labor: 795, health: 493 },
-  { salary: 33300, labor: 833, health: 516 }, { salary: 34800, labor: 870, health: 540 },
-  { salary: 36300, labor: 908, health: 563 }, { salary: 38200, labor: 955, health: 592 },
-  { salary: 40100, labor: 1003, health: 622 }, { salary: 42000, labor: 1050, health: 651 },
-  { salary: 43900, labor: 1098, health: 681 }, { salary: 45800, labor: 1145, health: 710 },
-  { salary: 47700, labor: 1193, health: 740 }, { salary: 49600, labor: 1240, health: 769 },
-  { salary: 51500, labor: 1288, health: 799 }, { salary: 53400, labor: 1335, health: 828 },
-  { salary: 55300, labor: 1383, health: 858 }, { salary: 57200, labor: 1430, health: 887 },
-  { salary: 59100, labor: 1478, health: 917 }, { salary: 61000, labor: 1525, health: 946 },
-  { salary: 62900, labor: 1573, health: 976 }, { salary: 64800, labor: 1620, health: 1005 },
-  { salary: 66700, labor: 1668, health: 1035 }, { salary: 68600, labor: 1715, health: 1064 },
-  { salary: 70500, labor: 1763, health: 1094 }, { salary: 72400, labor: 1810, health: 1123 },
-  { salary: 74300, labor: 1858, health: 1153 }, { salary: 76200, labor: 1905, health: 1182 },
-  { salary: 78100, labor: 1953, health: 1212 }, { salary: 80000, labor: 2000, health: 1241 },
-  { salary: 81900, labor: 2048, health: 1271 }, { salary: 83800, labor: 2095, health: 1300 },
-  { salary: 85700, labor: 2143, health: 1330 }, { salary: 87600, labor: 2190, health: 1359 },
-  { salary: 89500, labor: 2238, health: 1389 }
-];
+// 保險級距同樣直接取用網頁內的表與查表函式。
+const insuranceSource = html.slice(html.indexOf('const insuranceTable = ['), html.indexOf('const pensionSalaryTable2026 ='));
+const getInsuranceRow = vm.runInNewContext(`${insuranceSource}\ngetInsuranceRow;`);
+// 第一張薪資單是 2026 年的，固定用 2026 年表對照。
+const PAYSLIP_PERIOD_END = '2026-06-20';
 
 function compute(opts) {
   const base = opts.baseSalary;
@@ -50,7 +35,7 @@ function compute(opts) {
   const bonus = bonusBase - bonusDeduct;
   const totalBase = base + bonus + meal + extra;
   const hourly = totalBase / 30 / 8;
-  const ins = insuranceTable.find(row => totalBase <= row.salary) || insuranceTable[insuranceTable.length - 1];
+  const ins = getInsuranceRow(totalBase, PAYSLIP_PERIOD_END);
   const labor = ins.labor;
   const personalHealth = ins.health;
   const dependents = opts.dependents || 0;

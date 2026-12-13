@@ -103,7 +103,10 @@
   ],
   "sensitiveFieldIds": [
     "baseSalary",
-    "extraPay"
+    "extraPay",
+    "pensionRate",
+    "dependents",
+    "pensionSalary"
   ],
   "businessData": {
     "holidays": {
@@ -116,7 +119,7 @@
       "sha256": "abdef55b77b63ea5c54ab8627e652f14ae125dc08bab033568f7aae6255a5e09"
     },
     "insuranceTable": {
-      "sha256": "cfccec11602234de7af56002bed09337855fd8125407942c8b1cbbff64e46c57"
+      "sha256": "fbc2b0b8d38d06ee3c179c34dd48f06918ed5079b4d528054887cae541ba0750"
     }
   }
 }

@@ -301,7 +301,7 @@ for (const selector of [
   assert(css.includes(selector), `${selector} component style is missing`);
 }
 assert(/cache\.addAll\(urlsToCache\)/.test(sw), 'service worker must atomically cache required assets');
-assert(/const CACHE_NAME = 'salary-neo-brutal-v20'/.test(sw), 'holiday 2027 and autosave release must invalidate the previous app-shell cache');
+assert(/const CACHE_NAME = 'salary-neo-brutal-v21'/.test(sw), 'insurance table and period navigation release must invalidate the previous app-shell cache');
 const cachedUrls = extractArray(sw, 'urlsToCache');
 assert(cachedUrls.includes("BASE_PATH+'/uiverse.css'"), 'uiverse.css is missing from the atomically installed offline cache');
 assert(/if\s*\(isStyleOrScript\(event\.request\)\)\s*\{\s*event\.respondWith\(networkFirst\(event\.request\)\);\s*return;\s*\}/.test(sw), 'styles and scripts must use network-first caching');

@@ -644,3 +644,12 @@ html[data-dark] .modal {
   --brutal-border: 3px solid #101010; --brutal-shadow: 6px 6px 0 #101010;
   border-color: #101010;
 }
+
+/* 上一期／下一期、結果過期提醒 */
+.period-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.period-nav .btn { min-height: 44px; padding: 8px 6px; font-size: .9rem; white-space: nowrap; }
+.result-stale { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 12px 14px; border: 3px solid var(--ink); border-radius: 8px; background: var(--yellow); color: var(--ink); font-weight: 700; }
+.result-stale[hidden] { display: none; }
+.result-stale .btn { min-height: 44px; }
+#resultArea.is-stale .payslip { opacity: .55; }
+@media print { .result-stale { display: none !important; } #resultArea.is-stale .payslip { opacity: 1; } }
