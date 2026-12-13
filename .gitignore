@@ -28,3 +28,6 @@ yarn.lock
 *.bak
 *.backup
 
+# 本機工具設定與草稿
+.claude/
+.superpowers/brainstorm/
