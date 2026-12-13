@@ -518,7 +518,7 @@ button { cursor: pointer; }
   }
   .mobile-action-summary { display: flex; flex-direction: column; min-width: 0; font: 700 .85rem var(--font-ui); line-height: 1.3; }
   .mobile-action-hours strong { font: 900 1.05rem var(--font-number); }
-  .mobile-action-net { font: 900 1rem var(--font-number); white-space: nowrap; }
+  .mobile-action-net { font: 900 .9rem var(--font-number); white-space: nowrap; }
   .mobile-action-net[hidden] { display: none; }
   .mobile-action-bar .mobile-action-btn { width: auto; flex: 0 0 auto; margin: 0; padding: .55rem 1.1rem; box-shadow: 4px 4px 0 var(--blue); }
   .mobile-record-btn {
@@ -536,4 +536,111 @@ button { cursor: pointer; }
   .mobile-action-net { white-space: normal; overflow-wrap: anywhere; }
   .mobile-record-btn { padding: .4rem .5rem; }
   .mobile-action-bar .mobile-action-btn { padding: .55rem .75rem; }
+}
+
+/* === 功能區塊：頁首按鈕列、月曆工具、說明收合、結果操作、歷史、備份 === */
+.header-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.calendar-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .75rem; }
+.calendar-save-hint { color: var(--ink-soft); font-size: .875rem; }
+.calendar-tools .record-clear-btn, .history-tools .record-clear-btn { padding: .4rem .8rem; font-weight: 800; }
+
+.field-help { margin-top: .5rem; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); }
+.field-help summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .35rem .7rem; font-size: .875rem; font-weight: 800; cursor: pointer; }
+.field-help summary::after { content: "+"; font: 700 1.2rem/1 monospace; }
+.field-help[open] summary::after { content: "−"; }
+.field-help p { margin: 0; padding: 0 .7rem .7rem; color: var(--ink-soft); font-size: .875rem; }
+#pensionCalculation { margin: .25rem 0 .5rem; color: var(--ink-soft); font-size: .8125rem; }
+
+.result-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.result-actions .btn { flex: 1 1 10rem; }
+
+.history-list { display: grid; gap: .5rem; }
+.history-row {
+  display: grid; grid-template-columns: 8.5rem minmax(3rem, 1fr) auto; grid-template-areas: "period bar amount" "diff diff diff";
+  align-items: center; column-gap: .75rem; row-gap: .15rem;
+  border: 2px solid var(--ink); border-radius: 4px; padding: .5rem .7rem; background: var(--paper);
+}
+.history-period { grid-area: period; font: 700 .875rem var(--font-number); }
+.history-bar { grid-area: bar; height: 14px; border: 2px solid var(--ink); background: var(--paper-raised); }
+.history-bar-fill { display: block; height: 100%; background: var(--green); }
+.history-row:first-child .history-bar-fill { background: var(--yellow); }
+.history-amount { grid-area: amount; font: 900 1rem var(--font-number); white-space: nowrap; }
+.history-diff { grid-area: diff; font-size: .8125rem; font-weight: 800; color: var(--ink-soft); }
+.history-tools { display: flex; justify-content: flex-end; margin-top: .75rem; }
+
+.record-backup-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.record-backup-actions .record-import-btn { flex: 1 1 9rem; }
+.record-backup-section .record-import-note { margin: .6rem 0 0; color: var(--ink-soft); font-size: .8125rem; }
+
+@media (max-width: 480px) {
+  /* 流程步驟改成一條橫向進度條：數字＋名稱＋狀態符號 */
+  .workflow-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+  .workflow-step { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: .3rem; min-height: 0; padding: .5rem .15rem; text-align: center; }
+  .workflow-step-label { font-size: .75rem; line-height: 1.2; }
+  .workflow-step-state { margin-left: 0; min-height: 20px; padding: 0 .4rem; }
+  .workflow-step-state-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .history-row { grid-template-columns: 1fr auto; grid-template-areas: "period amount" "bar bar" "diff diff"; }
+}
+
+/* === 列印／存 PDF：只輸出薪資單 === */
+@media print {
+  .header, .mobile-action-bar, .fab, .record-panel, .modal-overlay, .result-actions { display: none !important; }
+  .main > :not(#resultArea) { display: none !important; }
+  body { padding: 0; background: #fff; }
+  .main { width: 100%; padding: 0; }
+  .payslip, .payslip-section, .payslip-summary-card { box-shadow: none !important; break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* === 深色模式（html[data-dark]，由外觀按鈕切換；預設為淺色） === */
+html[data-dark] {
+  color-scheme: dark;
+  --paper: #15171b;
+  --paper-raised: #1f2228;
+  --ink: #f3eddc;
+  --ink-soft: #cfc8b6;
+  --blue: #6f9bff;
+  --green: #1f6f49;
+  --green-text: #8df0bb;
+  --yellow: #7a5c00;
+  --yellow-text: #ffd84e;
+  --red: #a83322;
+  --red-ink: #ffa193;
+  --pink: #8a3560;
+  --cyan: #1d7265;
+  --cyan-soft: rgba(115, 229, 209, .16);
+  --surface: #2a2e36;
+  --surface-muted: #23262c;
+}
+/* 原本寫死為白色或淺色的表面，深色模式改用深色表面 */
+html[data-dark] :where(
+  .workflow-step-no, .workflow-step-state, .form-input, .record-input, .record-item-edit-input, .day-input,
+  .calendar td, .record-panel-body > div, .record-feedback-icon, .record-item, .day-warning, .leave-type-item,
+  .payslip-summary-card, .payslip-section, .header-help-btn, .quick-btn,
+  .record-panel-close, .record-item-edit, .record-quick-btn, .record-item-edit-btn
+) { background: var(--surface); }
+html[data-dark] .form-input[readonly] { background: var(--surface-muted); box-shadow: 4px 4px 0 #5d5646; }
+html[data-dark] .field-error { background: #4a1f18; }
+html[data-dark] .calendar td.cell-weekend { background: #43252b; }
+html[data-dark] .calendar td.cell-festival { background: #4a4118; }
+html[data-dark] .calendar td.has-overtime { background: var(--green); }
+html[data-dark] .calendar td.overtime-alert { background: var(--red); }
+html[data-dark] .workflow-step.active .workflow-step-no { background: var(--yellow); }
+html[data-dark] .workflow-step.done .workflow-step-no { background: var(--green); }
+html[data-dark] .quick-btn-2 { background: var(--cyan); }
+html[data-dark] .quick-btn-4 { background: var(--yellow); }
+html[data-dark] .quick-btn-8 { background: var(--green); }
+html[data-dark] .quick-btn-c, html[data-dark] .record-item-delete { background: var(--red); }
+html[data-dark] .record-clear-btn { background: var(--pink); }
+html[data-dark] .header-help-btn:hover, html[data-dark] .quick-btn:hover { background: var(--yellow); }
+html[data-dark] :is(.btn, .record-add-btn, .record-import-btn) { color: var(--paper); }
+/* 公告內容含寫死的淺色底，彈窗內維持淺色配色以確保可讀 */
+html[data-dark] .modal {
+  color-scheme: light;
+  --paper: #fff8e7; --paper-raised: #ffffff; --ink: #101010; --ink-soft: #353535;
+  --blue: #3978ff; --green: #73e5a5; --yellow: #ffd84e; --red: #ff5b45; --cyan: #73e5d1;
+  --cyan-soft: rgba(115, 229, 209, .25);
+  --line: #101010; --text: #101010; --muted: #353535;
+  --brutal-border: 3px solid #101010; --brutal-shadow: 6px 6px 0 #101010;
+  border-color: #101010;
 }
